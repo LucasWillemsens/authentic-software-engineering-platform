@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Orchestration steering: machine-local, edited from the admin dashboard
+STEERING.md
+
+# OpenCode runtime: installed packages and the local session database stay machine-local
+.opencode/node_modules/
+.opencode/package.json
+.opencode/package-lock.json
+.opencode/bun.lock
+*.db
+*.db-shm
+*.db-wal
