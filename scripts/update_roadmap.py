@@ -1,54 +1,18 @@
 #!/usr/bin/env python3
 import os
-import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCAFFOLDING_REPO = Path(os.environ.get("MMM_SCAFFOLDING_REPO") or REPO_ROOT).expanduser()
 ROADMAP_DIR = SCAFFOLDING_REPO / "roadmap"
 DONE_DIR = SCAFFOLDING_REPO / "done"
-GAME_REPO = Path(os.environ.get("MMM_GAME_REPO") or REPO_ROOT).expanduser()
+GAME_REPO = Path(os.environ.get("MMM_GAME_REPO") or REPO_ROOT.parent / "magical-masters").expanduser()
 README_PATH = GAME_REPO / "README.md"
-
-##REMOVE:
-SECTION_ORDER = [
-    "current-state",
-    "prototype-target",
-    "battle-page-polish",
-    "pre-battle-deck-flow",
-    "tests-and-reliability",
-    "multiplayer-account",
-    "low-prio",
-    "later-actions",
-    "refactor-parallel-project",
-]
-
-SECTION_TITLES = {
-    "current-state": "Current state",
-    "prototype-target": "Prototype target",
-    "battle-page-polish": "Top priority: Battle page polish",
-    "pre-battle-deck-flow": "Pre-battle and deck flow",
-    "tests-and-reliability": "Tests and reliability",
-    "multiplayer-account": "Multiplayer and account model",
-    "low-prio": "Low priority",
-    "later-actions": "Later actions",
-    "refactor-parallel-project": "Refactor: parallel project",
-    "UX": "UX",
-    "deck-page": "Deck page",
-    "game-page-metadata": "Game page metadata",
-    "customization-card-systems": "Customization and card systems",
-    "sound-design": "Sound design",
-}
-
 
 def kebab_to_title(name):
     return name.replace("-", " ").title()
 
 
-def get_section_title(name):
-    return SECTION_TITLES.get(name, kebab_to_title(name))
-
-##REMOVE untill here, at least
 def read_first_paragraph(path):
     desc_file = path / "description.txt"
     if not desc_file.exists():
@@ -149,7 +113,7 @@ def render_leaf(name, description, st, done_desc=None):
 
 def render_category(name, node, rset, dset, level=3):
     lines = []
-    title = get_section_title(name)
+    title = kebab_to_title(name)
     lines.append(f"{'#' * level} {title}")
     lines.append("")
 
@@ -185,26 +149,9 @@ def render_category(name, node, rset, dset, level=3):
 def render_roadmap_section(merged, rset, dset):
     lines = ["## Roadmap", ""]
 
-    for section_name in SECTION_ORDER:
-        if section_name not in merged:
-            continue
-        node = merged[section_name]
-        if node["type"] == "leaf":
-            title = get_section_title(section_name)
-            lines.append(f"### {title}")
-            lines.append("")
-            if node.get("description"):
-                lines.append(node["description"])
-                lines.append("")
-        else:
-            lines.extend(render_category(section_name, node, rset, dset))
-
     for section_name, node in sorted(merged.items()):
-        if section_name in SECTION_ORDER:
-            continue
         if node["type"] == "leaf":
-            title = get_section_title(section_name)
-            lines.append(f"### {title}")
+            lines.append(f"### {kebab_to_title(section_name)}")
             lines.append("")
             if node.get("description"):
                 lines.append(node["description"])
@@ -284,29 +231,21 @@ def normalize_done_set(dset, leaf_map):
 
 
 def update_readme(section_text):
-    content = README_PATH.read_text()
+    content = README_PATH.read_text() if README_PATH.exists() else ""
     lines = content.split("\n")
-    start = None
-    end = None
-
-    for i, line in enumerate(lines):
-        if line.startswith("## Roadmap"):
-            start = i
-        elif start is not None and line.startswith("## ") and i > start:
-            end = i
-            break
+    start = next((i for i, line in enumerate(lines) if line.startswith("## Roadmap")), None)
 
     if start is None:
-        print("ERROR: Could not find roadmap section in README.md", file=sys.stderr)
-        sys.exit(1)
+        start = len(lines)
+        end = start
+        lines.append("")
+    else:
+        end = next(
+            (i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")),
+            len(lines),
+        )
 
-    if end is None:
-        end = len(lines)
-
-    new_lines = lines[:start]
-    new_lines.extend(section_text.split("\n"))
-    new_lines.extend(lines[end:])
-
+    new_lines = lines[:start] + section_text.split("\n") + lines[end:]
     README_PATH.write_text("\n".join(new_lines))
     return start, end
 
@@ -331,7 +270,7 @@ def main():
     in_progress = len(rset & dset)
     done_only = len(dset - rset)
     todo = len(rset - dset)
-    print(f"README.md updated (lines {s+1}-{e})")
+    print(f"{README_PATH} updated (lines {s+1}-{e})")
     print(f"  {todo} todo | {in_progress} in progress | {done_only} done")
 
 
