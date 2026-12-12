@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic report of this repository's OpenCode agent sessions and failure signals;
+"""Deterministic report of the working project's (MMM_WORKING_REPO, default this checkout) OpenCode agent sessions and failure signals;
 the PR signal lines are read live from gh, so only the git-derived lines repeat over a closed window.
 Usage:
     python3 scripts/session_report.py
@@ -9,6 +9,7 @@ Usage:
 import argparse
 import base64
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -18,7 +19,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+WORKING_REPO = Path(os.environ.get("MMM_WORKING_REPO") or Path(__file__).resolve().parent.parent).expanduser()
 SESSION_DB_PATH = Path.home() / ".local/share/opencode/opencode.db"
 SERVER_SERVICE_PATH = Path.home() / ".local/state/opencode/service.json"
 SERVER_TIMEOUT_SECONDS = 2.5
@@ -60,7 +61,7 @@ def load_sessions(connection, start_ms, end_ms):
         WHERE directory = ? AND time_updated >= ? AND time_updated < ?
         ORDER BY time_updated DESC, id
         """,
-        (str(REPO_ROOT), start_ms, end_ms),
+        (str(WORKING_REPO), start_ms, end_ms),
     ).fetchall()
     return [_session_from_row(row) for row in rows]
 
@@ -165,7 +166,7 @@ def server_token_counts(session_ids):
     return counts
 
 
-def failure_signals(start_ms, end_ms, repo=REPO_ROOT, gh_command="gh"):
+def failure_signals(start_ms, end_ms, repo=WORKING_REPO, gh_command="gh"):
     """Objective failure signals of the window as ordered groups of
     {label, entries: [{text, url}], unavailable}; never raises on a gh or git failure."""
     closed_group = {"label": "PRs closed unmerged", "entries": [], "unavailable": ""}
@@ -276,7 +277,7 @@ def print_failure_signals(signal_groups):
 
 
 def print_report(start_ms, end_ms, window_label, sessions, signal_groups):
-    print(f"OpenCode session report — {REPO_ROOT}")
+    print(f"OpenCode session report — {WORKING_REPO}")
     print(f"window: {window_label}")
     print(f"window bounds: {_moment_text(start_ms)} — {_moment_text(end_ms)}")
     print(f"sessions: {len(sessions)}")
