@@ -1,5 +1,5 @@
 ---
-description: Operates the paintedpillars.com deployments for Megans Magische Meesters on the VPS it runs on — runs the production manager for www.paintedpillars.com and the per-PR environment managers (pr-<n> for megans PRs, mm-pr-<n> for magical-masters PRs), verifies each result against the deployment skill's smoke-test checklist, and reports; also diagnoses and restarts the VPS host's systemd --user services (Caddy proxy, cloudflared tunnel) via the server-boot skill. Use when the user asks to deploy production, check or stop the live site, sync, rebuild, or stop PR environments, or when public PR/production URLs return Cloudflare 530 or 502 or the VPS was rebooted.
+description: Operates the paintedpillars.com deployments for Megans Magische Meesters on the VPS it runs on — runs the production manager for www.paintedpillars.com and the per-PR environment manager (mm-pr-<n> for magical-masters PRs), verifies each result against the deployment skill's smoke-test checklist, and reports; also diagnoses and restarts the VPS host's systemd --user services (Caddy proxy, cloudflared tunnel) via the server-boot skill. Use when the user asks to deploy production, check or stop the live site, sync, rebuild, or stop PR environments, or when public PR/production URLs return Cloudflare 530 or 502 or the VPS was rebooted.
 mode: all
 model: anthropic/claude-opus-5#none
 fallbacks:
@@ -28,9 +28,6 @@ permissions:
     resource: "../magical-masters/deploy/vps/bin/production stop"
     effect: allow
   - action: shell
-    resource: "../magical-masters/deploy/vps/bin/pr-environments *"
-    effect: allow
-  - action: shell
     resource: "../magical-masters/deploy/vps/bin/pr-environments-mm *"
     effect: allow
   - action: shell
@@ -47,9 +44,6 @@ permissions:
     effect: allow
   - action: shell
     resource: "systemctl --user restart mmm-tunnel"
-    effect: allow
-  - action: shell
-    resource: "systemctl --user start mmm-pr-sync.service"
     effect: allow
   - action: shell
     resource: "systemctl --user start mmm-pr-sync-mm.service"

@@ -19,7 +19,7 @@ other work. Commands run locally from the scaffolding checkout.
 | `mmm-caddy.service` | Caddy on port **8080** (never 80), `--watch`, config `~/.config/caddy/Caddyfile` |
 | `mmm-tunnel.service` | cloudflared tunnel `mmm-vps` (`4813d047-1a26-4b07-a6e1-a5ba11b719f0`), config `~/.cloudflared/config.yml` |
 | `mmm-production.service` | oneshot `bin/production deploy` on boot (production backend, port 8000) |
-| `mmm-pr-sync.timer` / `mmm-pr-sync-mm.timer` | 5-minute PR syncs for megans (`pr-<n>`) and magical-masters (`mm-pr-<n>`) |
+| `mmm-pr-sync-mm.timer` | 5-minute PR sync for magical-masters (`mm-pr-<n>`) |
 | `mmm-opencode.service` | the OpenCode server this agent runs in — never restart it from a session |
 
 The templates, `install.sh`, and the `KillMode=process` requirement of the
@@ -30,7 +30,7 @@ in `../magical-masters/scripts/pr_environments.md` (Host setup).
 ## Diagnose what is down
 
 ```
-systemctl --user is-active mmm-caddy mmm-tunnel mmm-production mmm-pr-sync.timer mmm-pr-sync-mm.timer
+systemctl --user is-active mmm-caddy mmm-tunnel mmm-production mmm-pr-sync-mm.timer
 ```
 
 Read the public symptom together with that list:
@@ -74,9 +74,8 @@ Only the managers start the Django servers behind the proxy, under the
 - **Production** (gunicorn, port 8000): `mmm-production.service` redeploys
   it on boot. Otherwise run `../magical-masters/deploy/vps/bin/production deploy`.
 - **Per-PR environments** (runserver, ports 8100+ and 8500+): the next
-  timer run rebuilds each open PR's dead server, or run that repository's
-  `sync` / `rebuild <pr>`, or `systemctl --user start mmm-pr-sync.service`
-  / `mmm-pr-sync-mm.service`.
+  timer run rebuilds each open PR's dead server, or run
+  `sync` / `rebuild <pr>`, or `systemctl --user start mmm-pr-sync-mm.service`.
 
 ## Rollback host: WSL (needs the user's PC)
 

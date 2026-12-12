@@ -52,7 +52,7 @@ Before changing anything, read every file the plan mentions.
 
 ### Step 4: Push and sync the PR test environment
 
-After implementing and verifying the change, push the branch; when it already has an open PR (`gh pr view`), run the PR-environment sync for that PR's repository (`../magical-masters/deploy/vps/bin/pr-environments sync` for megans, `pr-environments-mm sync` for magical-masters) following the `deployment` skill so the PR test environment serves the new head — the sync only covers open PRs, so for a new branch the orchestrator syncs after opening the PR.
+After implementing and verifying the change, push the branch; when it already has an open PR (`gh pr view`), for a magical-masters PR run the PR-environment sync (`../magical-masters/deploy/vps/bin/pr-environments-mm sync`, serving `mm-pr-<n>`) following the `deployment` skill so the PR test environment serves the new head — the sync only covers open PRs, so for a new branch the orchestrator syncs after opening the PR.
 
 ### Step 5: Report
 

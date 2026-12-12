@@ -8,8 +8,7 @@ description: Operate the paintedpillars.com deployment managers for Megans Magis
 `scripts/production.py` serves production at https://www.paintedpillars.com/
 from the `main` branch of the selected source repository — `megans`
 (Megans-Magische-Meesters) or `magical-masters`; `scripts/pr_environments.py` builds and
-serves one environment per eligible PR — megans PRs at
-`https://pr-<number>.paintedpillars.com/`, magical-masters PRs at
+serves one environment per eligible magical-masters PR at
 `https://mm-pr-<number>.paintedpillars.com/`. Both work inside gitignored
 `var/deployments/` runtime state, which must never be committed.
 
@@ -36,7 +35,7 @@ state or while handling their deployment request. Never run a manager on your
 own initiative. The one standing exception is the fixed finishing step of
 implementation work: after implementing and verifying a change, the coder and
 build agents push its branch and, when it already has an open PR, run
-the PR-environment `sync` for that PR's repository (Commands
+the PR-environment `sync` (Commands
 below) so the PR test environment serves the new head; for a new branch, the devops orchestrator delegates that sync to the
 deployment agent right after `gh pr create`. Production
 (`scripts/production.py`) is never part of that step.
@@ -70,20 +69,18 @@ with the dashboard's working repository set; a bare
 ../magical-masters/deploy/vps/bin/production stop              # stop the gunicorn process
 ```
 
-PR environments: each repository has its own manager wrapper. Run the
-one for the PR's repository, with `sync`, `status`, `rebuild <pr>`, or
-`stop <pr>`:
+PR environments go through their wrapper, with `sync`, `status`,
+`rebuild <pr>`, or `stop <pr>`:
 
 ```
-../magical-masters/deploy/vps/bin/pr-environments <command>      # megans-magische-meesters PRs (pr-<n>)
 ../magical-masters/deploy/vps/bin/pr-environments-mm <command>   # magical-masters PRs (mm-pr-<n>)
 ```
 
 `sync` discovers PRs, rebuilds changed ones, publishes, and rewrites
 routes. `status` lists the recorded environments. `rebuild <pr>` forces one
 PR's environment back up, evicting another if needed. `stop <pr>` stops
-one environment and keeps it for a later rebuild. `systemd --user` timers
-already run both syncs every 5 minutes, so a manual `sync` only makes a new
+one environment and keeps it for a later rebuild. `systemd --user` timer
+already runs the sync every 5 minutes, so a manual `sync` only makes a new
 head serve sooner.
 
 The production database backup before a source switch:
