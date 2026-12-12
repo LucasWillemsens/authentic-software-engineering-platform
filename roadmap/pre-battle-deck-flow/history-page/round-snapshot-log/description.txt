@@ -5,7 +5,7 @@ Code locations:
 
 Implementation notes:
 - Add a model (e.g. `RoundSnapshot`) keyed to game/participant/round capturing lane layout, face-up/trusted state, and stats at end of turn.
-- Write snapshots from the end-turn flow (`resetTurn()` callers in MMM/views.py) rather than on every board action.
+- Write snapshots from the end-turn flow (`resetTurn()` callers in MMM/battle_rules.py) rather than on every board action.
 - This log is the data source the history page can later render as a replay/round breakdown.
 
 Acceptance criteria:

@@ -1,12 +1,12 @@
 Resolve special actions correctly when more than two participants are in a game, checking every opponent's status before chaining effects.
 
 Code locations:
-- MMM/views.py — `specialActions(participant)`: after `spdSpecial()` returns a response (e.g. someone fled), the remaining special checks bail out early. Use the response object to check whether there are more participants in the game and what their status (fled/defeated) is before skipping vis/res resolution.
-- MMM/views.py — `spdSpecial()` / `visSpecial()`: opponent pick is `participants.exclude(id=participant.id).filter(defeated=False, fled=False).first()`, i.e. an arbitrary single opponent; multiplayer needs target selection across all active opponents.
+- MMM/battle_rules.py — `run_specials(participant)`: after `run_spd_special()` returns a response (e.g. someone fled), the remaining special checks bail out early. Use the response object to check whether there are more participants in the game and what their status (fled/defeated) is before skipping vis/res resolution.
+- MMM/battle_rules.py — `run_spd_special()` / `run_vis_special()`: opponent pick is `history.participants.exclude(id=participant.id).filter(defeated=False, fled=False).first()`, i.e. an arbitrary single opponent; multiplayer needs target selection across all active opponents.
 
 Implementation notes:
-- Define how a flee/defeat caused by one opponent's special interacts with the remaining participants' pending specials in the same chain.
-- `spdSpecial()` and `visSpecial()` already accept an optional `opponentId` override; extend the caller chain to pass chosen targets once multiplayer targeting exists.
+- Define how a flee/defeat caused by one opponent's special interacts with the remaining participants' pending specials in the same chain. `resolve_special_sequence()` wraps `run_specials()` and finishes the chain with the board shuffle and `resetTurn()`; pausing and resuming across participants goes through `pause_special_sequence()` / `resume_pending_special()`.
+- `run_spd_special()` and `run_vis_special()` already accept an optional `opponent_id` override; extend the caller chain to pass chosen targets once multiplayer targeting exists.
 
 Acceptance criteria:
 - Special actions in a 3+ player game resolve against all eligible opponents in a defined order.
