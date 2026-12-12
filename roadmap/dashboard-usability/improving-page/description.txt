@@ -1,0 +1,17 @@
+Make the improving page pleasant to work with: its sections are easy to edit, its rules and rule candidates can be ordered by priority and judged, and its ideas and memory can be acted on with one action.
+
+Subgoals:
+- [x] editing-mirrors-planning
+- [x] rule-candidates-drag-and-edit
+- [x] rule-candidates-accept-or-deny
+- [x] memory-ladder-critic-button
+- [x] ideas-to-goals
+- [x] remove-idea
+
+editing-mirrors-planning sets the page's editing look and feel; the other subgoals add their actions within it, so it is built first.
+
+After it, rule-candidates-drag-and-edit comes next: it rearranges the page's top section and both rule-candidate subgoals' controls live there.
+
+Buildable at the same time once editing-mirrors-planning is in, because they touch disjoint code: memory-ladder-critic-button (the critic bar and the memory selection), ideas-to-goals and remove-idea (the idea rows and the idea endpoints — one shared area, so these two go together or in sequence), and rule-candidates-accept-or-deny after rule-candidates-drag-and-edit (both change the candidate rows).
+
+Planning mode stays exactly as it is: the improving page mirrors its look and interaction, nothing in planning changes.

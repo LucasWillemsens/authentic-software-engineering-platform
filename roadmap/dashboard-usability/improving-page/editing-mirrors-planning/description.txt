@@ -1,0 +1,19 @@
+Editing on the improving page works and looks the same way as editing in planning mode. The end-to-end check verifies that an item on the improving page is edited through the planning mode's interaction, without its full text being laid out on the page.
+
+Implementation:
+1. In `MMM/jinja2/MMM/dashboard.jinja2`, give the improving section the two-pane shape planning uses: a list of compact entries beside a detail pane that holds one entry's editor at a time. Reuse the planning detail pane's markup, its save form posting to `saveFile`/`saveCandidateText`/`saveUserIdea`, and its placeholder copy until an entry is picked.
+2. Make every improving-page entry — ideas, rule candidates, rules, and memory ladder files (scratchpads, lessons, candidates, the done items' nested files) — a compact row showing its title and path only. Remove the inline always-open bodies and editors the section renders today: the `<pre>` candidate and idea bodies, each candidate's own edit textarea, each idea's own title/prose form, and the per-file `<details>` editors.
+3. In `var/www/static/dashboard.js`, open an entry's editor in the detail pane when its row is clicked, carrying the entry's path, title, editable text, and which save endpoint it posts to; keep the critic-selection checkboxes on the rows working as they do today.
+4. In `var/www/static/dashboard.css`, style the improving list and detail pane from the planning pane's existing rules rather than new ones.
+5. Keep the improving page's non-entry blocks — the critic bar, the capture-an-idea form, and the done-work grouping — where they are.
+
+Reuses: planning's `#mindmap` detail pane (`dashboardGoalDetail`) and its `openGoalDetail` interaction; the existing `saveFile`, `saveCandidateText`, and `saveUserIdea` endpoints and their validation; `dashboard_data.displayed_files()` for which paths may be saved.
+
+End-to-end check: the improving page renders no entry's body text, and picking an entry of each editable kind (idea, rule candidate, memory file) opens it in one detail pane whose save persists the change to its file.
+
+Acceptance criteria:
+- [ ] Opening the improving page shows compact entries instead of each item's full text.
+- [ ] Editing an item on the improving page uses the same interaction as editing a goal in planning mode.
+- [ ] Every item that could be edited before can still be edited, and saving an edit still persists it.
+
+The improving page takes planning's editing as its example; planning mode itself stays exactly as it is.

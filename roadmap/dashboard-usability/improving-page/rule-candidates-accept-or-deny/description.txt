@@ -1,0 +1,14 @@
+Selected rule candidates can be accepted or denied with one direct action each, without an agent. The end-to-end check verifies accept writes the rules, deny removes the candidates, and that a refused action starts a prompt instead.
+
+Implementation:
+1. Keep the existing direct accept (writes `rules/<name>.md` and the `rules.md` version-log entry) and the existing direct deny (removes the candidate and records the withdrawal), applied to every selected rule candidate.
+2. Replace the per-candidate accept and deny buttons with one accept action and one deny action for the selection, so the number of buttons does not grow with the number of candidates.
+3. When an accept or deny cannot complete for a candidate (for example a rule-name collision or an empty description), start a prompt carrying that candidate's text and path instead of failing silently.
+4. A selected candidate's position in the candidates list gives the new rule its strictness when accepted.
+
+Acceptance criteria:
+- [ ] Selecting rule candidates and choosing accept writes a new rule and its version-log entry for each, without starting an agent.
+- [ ] Selecting rule candidates and choosing deny removes them from the improving page and records the withdrawal, without starting an agent.
+- [ ] An accept or deny that cannot complete starts a prompt for that candidate.
+- [ ] The improving page has one accept action and one deny action for selected candidates, not one pair per candidate.
+- [ ] With nothing selected, the accept and deny actions are unavailable.

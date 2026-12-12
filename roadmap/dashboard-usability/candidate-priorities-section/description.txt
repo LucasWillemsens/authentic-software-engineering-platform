@@ -7,4 +7,4 @@ Implementation:
 Acceptance criteria:
 - [ ] Planning mode has a visible top-priorities section for rules and candidates requiring extra priority.
 - [ ] The section identifies its displayed items as current-planning priorities.
-- [ ] During planning, every rule/candidate row shows a checkbox; when checked, the item gets extra attention in the current planning and appears in the top-priorities section (user decision: checkbox marking).
+- [ ] During planning, every existing-rule row shows a top-priority checkbox; when checked, the rule gets extra attention in the current planning and appears in the top-priorities section (user decision: checkbox marking, and 2026-12-12: only existing rules can have top priority — rule candidates carry no top-priority checkbox).

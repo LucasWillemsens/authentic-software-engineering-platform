@@ -1,0 +1,14 @@
+An idea on the improving page can be picked up and turned into a goal with one action. The end-to-end check verifies the action starts the existing idea-to-goal prompt for that idea and that the idea disappears once its goal exists.
+
+Implementation:
+1. Keep the start control every idea already carries, sending the idea's goal-conversion prompt (brainstorm proposes, critic decides where the goal lands and writes only its core idea) to a new session titled after the idea.
+2. Show on the idea, while its conversion session is running, that it is being turned into a goal and which session is doing it, so a started idea is not started twice.
+3. Have the started agent's removal of the idea from `roadmap/ideas.md` be what takes it off the page: the idea stays listed until its entry is gone, and no other idea changes when one is removed.
+
+Reuses: `dashboard_data.idea_prompt()` and the existing convert form posting to `MMM:sendPrompt` with the brainstorm agent; `dashboard_data.ideas()` as the page's idea source; the running-session data the operational page already reads for naming a live session.
+
+End-to-end check: starting one idea's conversion delivers that idea's prompt to a new brainstorm session, leaves the idea on the page marked as being converted by that session, and once the entry is dropped from `roadmap/ideas.md` the idea is gone from the page while every other idea still shows.
+
+Acceptance criteria:
+- [ ] Each idea on the improving page has a control that starts its goal-conversion prompt.
+- [ ] An idea is removed from the improving page once its goal exists.

@@ -1,0 +1,16 @@
+An idea can be removed entirely from the improving page. The end-to-end check verifies the idea is gone from the page and from `roadmap/ideas.md` after removal.
+
+Implementation:
+1. Add a remove control to every idea on the improving page, posting the idea's title to a new endpoint beside the idea-saving one.
+2. Removing an idea deletes that idea's whole entry — its heading, prose, and recorded page, game and snapshot lines — from `roadmap/ideas.md`, leaving every other entry byte-identical, and commits through the dashboard's existing edit-and-commit path.
+3. Refuse a removal naming an idea the file does not hold, and return to the improving page after a removal.
+4. Allow the admin account to remove any idea; a player may remove only an idea they wrote, the way idea editing is already restricted.
+
+Reuses: `dashboard_data._section_parts`, `_idea_section_indices`, `idea_entry()` and `save_idea_text()` in `MMM/dashboard_data.py` for locating one idea's section and its author; `commit_dashboard_edit`; the author check `saveUserIdea` in `MMM/idea_views.py` applies.
+
+End-to-end check: with three ideas captured, removing the middle one leaves the improving page and `roadmap/ideas.md` holding the other two unchanged and no trace of the removed one.
+
+Acceptance criteria:
+- [ ] Each idea on the improving page has a remove control.
+- [ ] After removing an idea it no longer appears on the improving page or in `roadmap/ideas.md`.
+- [ ] Removing one idea leaves every other idea unchanged.
