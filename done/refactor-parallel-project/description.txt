@@ -1,0 +1,15 @@
+Split the single Megans Magische Meesters repository into two independent repositories: this scaffolding repository for project orchestration, and a fresh game repository carrying the game forward.
+
+Outcome: this repository owns roadmap, done, rules, workflow tooling and OpenCode configuration. The game lives in https://github.com/LucasWillemsens/magical-masters, re-implemented with focused view modules and shared Jinja2 macros while preserving player-visible behavior. The old repository https://github.com/LucasWillemsens/Megans-Magische-Meesters keeps only its game code; its scaffolding was removed once canonical here.
+
+www.paintedpillars.com is served from the Hostinger VPS, which runs the band site, the game, the dashboard and both repositories' PR environments as systemd --user units. Megans PRs are served at pr-<n>, magical-masters PRs at mm-pr-<n>.
+
+The dynamic rules subgoal was gameplay work rather than refactor plumbing; it continues as roadmap/configurable-game-rules.
+
+Subgoals:
+- [x] scaffolding-repository
+- [x] fresh-game-repository
+- [x] hosted-production-environment
+- [x] views-modules
+- [x] template-cleanup
+- [x] feature-parity-tests
