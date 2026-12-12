@@ -6,7 +6,7 @@ Scaffolding for other projects using an orchestration dashboard for opencode age
 Check this repository out beside the project it orchestrates, in one parent folder — locally and on a server alike:
 
 ```
-/home/lucas/MMM/
+<parent folder>/                               any path, any user
 ├── authentic-software-engineering-platform/   roadmap/, done/, rules/, rules.md, AGENTS.md, .opencode/, opencode.json, ci_fixes/, scripts/
 └── magical-masters/                           the project; owns the generated README.md
 ```

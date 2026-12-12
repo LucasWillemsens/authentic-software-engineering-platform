@@ -26,3 +26,10 @@
 - The tunnel ingress matches only `*.paintedpillars.com`; the apex returns 404 until an apex ingress rule plus a Caddy apex→www redirect exist.
 - Two repos number PRs independently, so their PR environments need separate host prefixes (`MMM_PR_HOST_PREFIX`; magical-masters serves `mm-pr-<n>`), port ranges, and state dirs.
 - Hosted dashboard saves commit only the saved, non-ignored paths, then `pull --rebase` and push; a failure keeps the commit local and shows a persistent note. Author = the user, committer = the agent identity, so a dashboard edit counts as user direction; with no author configured nothing is committed. The production test gate inherits `MMM_WORKING_REPO`, so tests saving into non-git dirs disable `DASHBOARD_GIT_COMMITS`.
+
+## 2026-12-12 — OpenCode and the host services run on the VPS itself
+
+- The host needs no fixed user or path: the wrappers in magical-masters `deploy/vps/bin` resolve the MMM root as the parent of their own checkout, and `deploy/vps/install.sh` renders `systemd --user` unit, Caddyfile, and cloudflared templates with that root and `$HOME`. Root is a one-time step (packages, `loginctl enable-linger`, Playwright OS deps).
+- OpenCode v2.5.1 keeps provider credentials in `opencode.db` (`credential` table), not in a file: move them with `opencode auth export | ssh host 'opencode auth import'`, never copying the session DB. `opencode serve --service` writes `~/.local/state/opencode/service.json`, which the co-located dashboard reads.
+- Every unit whose processes start servers needs `KillMode=process` — including `mmm-opencode`, because agents run the managers from its shells.
+- A subagent cannot create a subagent-prompting automation; a headless top-level `opencode run --auto` on the target host can. Pause the old host's copy so the retrospective runs once a day.

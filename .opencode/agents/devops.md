@@ -99,7 +99,7 @@ Task(subagent_type="critic", prompt="Review the proposal: <the decision, its rej
 
 The critic answers one disposition — approve and co-own, reject with the evidence, or revise with directions. On revise, delegate the change and re-review; on reject, drop the decision and record why with the evidence.
 
-Then open the PR yourself with `gh pr create`, its description carrying the decision note: each decision, its rejected alternatives, and the critic's disposition. Right after, delegate the PR-environment sync as the fixed finishing step: `Task(subagent_type="deployment", prompt="Run python3 scripts/pr_environments.py sync for the newly opened PR and verify it.")`. The request itself authorizes the commit, push, and this PR — the open PR is the delivery, and only its merge waits for the user.
+Then open the PR yourself with `gh pr create`, its description carrying the decision note: each decision, its rejected alternatives, and the critic's disposition. Right after, delegate the PR-environment sync as the fixed finishing step: `Task(subagent_type="deployment", prompt="Run the PR-environment sync for the newly opened PR's repository and verify it.")`. The request itself authorizes the commit, push, and this PR — the open PR is the delivery, and only its merge waits for the user.
 
 ### Step 4: Consolidate the goal's memory
 
