@@ -25,12 +25,8 @@ from datetime import datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-# Roadmap, done, and ci_fixes data are scaffolding: they normally live in
-# this repository, and MMM_SCAFFOLDING_REPO points at the checkout that
-# holds them when they live elsewhere. The README the pipeline refreshes
-# stays a game-repo artefact.
 SCAFFOLDING_REPO = Path(os.environ.get("MMM_SCAFFOLDING_REPO") or REPO_ROOT).expanduser()
-GAME_REPO = Path(os.environ.get("MMM_GAME_REPO") or REPO_ROOT).expanduser()
+GAME_REPO = Path(os.environ.get("MMM_GAME_REPO") or REPO_ROOT.parent / "magical-masters").expanduser()
 SCAFFOLDING_PATHS = ("roadmap", "done", "ci_fixes")
 ROADMAP_DIR = SCAFFOLDING_REPO / "roadmap"
 DONE_DIR = SCAFFOLDING_REPO / "done"
@@ -652,6 +648,10 @@ def run_tests():
     print("STEP 5: Running Tests")
     print("=" * 60)
 
+    if not (GAME_REPO / "manage.py").exists():
+        print(f"  SKIP: no manage.py in {GAME_REPO}; no Django tests to run.")
+        return True
+
     rc, out, err = run(f'"{sys.executable}" manage.py test', check=False)
     if out:
         print(f"  {out}")
@@ -865,8 +865,6 @@ def main():
     )
     args = parser.parse_args()
 
-    os.chdir(GAME_REPO)
-
     # -----------------------------------------------------------------------
     # Self-improvement commands (record/list/reset corrections; no pipeline)
     # -----------------------------------------------------------------------
@@ -907,7 +905,11 @@ def main():
             print("No blocklist to reset.")
         return
 
-    print("Megans Magische Meesters - CI Pipeline")
+    if not (GAME_REPO / ".git").exists():
+        sys.exit(f"ERROR: game checkout {GAME_REPO} is not a git repository; set MMM_GAME_REPO to the project checkout.")
+    os.chdir(GAME_REPO)
+
+    print(f"CI Pipeline — project {GAME_REPO}, scaffolding {SCAFFOLDING_REPO}")
     print("=" * 60)
 
     # Step 1: Pull latest changes from origin
