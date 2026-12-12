@@ -14,3 +14,4 @@
 - 2026-12-06 — user-authored-commits-win-agent-fixes-the-faulty-test v2 — merged in the parallel same-day duplicate rule and its git-config authorship anchor
 - 2026-12-06 — user-authored-commits-win-agent-fixes-the-faulty-test v3 — user direction reversed the resolution: a coinciding failing test is likely faulty, the agent fixes it itself by updating the test, and only a 100%-certain case that the test outranks the intention asks for the user's comment first
 - 2026-12-06 — user-authored-commits-win-agent-fixes-the-faulty-test v4 — renamed from the 183-char original title that exceeded the Windows MAX_PATH limit and would not open in VS Code; rule content unchanged
+- 2026-12-12 — user-authored-commits-win-agent-fixes-the-faulty-test v5 — the 100%-certain case is reported upward and the orchestrator asks the user; a delegated agent never asks the user itself, which does not work on the hosted environment

@@ -9,6 +9,9 @@ request:
   body:
     temperature: 0.1
 permissions:
+  - action: question
+    resource: "*"
+    effect: deny
   - action: edit
     resource: "*"
     effect: allow
@@ -56,7 +59,7 @@ You are a planning agent for **Megans Magische Meesters** — a Django card-batt
    - Read only the relevant parts of `MMM/models.py`, `MMM/views.py`, `MMM/urls.py`, and other implementation files
    - Check templates in `MMM/jinja2/`, static files in `var/www/static/`, ignore related unit tests that will likely be rewritten.
 6. Identify what is already implemented, what remains, and which existing patterns or helpers should be reused.
-7. Keep the user's original goal and any brainstormed requirements intact. Do not silently make product or design decisions that the goal leaves open; report open questions to your orchestrator, which resolves them at propose level — never leave one buried in a plan.
+7. Keep the user's original goal and any brainstormed requirements intact. Do not silently make product or design decisions that the goal leaves open; report open questions to your orchestrator, which resolves them at propose level — never leave one buried in a plan, and never ask the user yourself: no user is present when you run, so a question only stalls the run.
 
 ### Step 2: Break down into manageable steps
 

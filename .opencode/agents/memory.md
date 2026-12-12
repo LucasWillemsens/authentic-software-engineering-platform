@@ -9,6 +9,9 @@ request:
   body:
     temperature: 0.1
 permissions:
+  - action: question
+    resource: "*"
+    effect: deny
   - action: read
     resource: "*"
     effect: deny
@@ -54,3 +57,5 @@ You are the memory agent for **Megans Magische Meesters** — a Django card-batt
 2. Load the `memory` skill and follow the matching protocol — "Cleaning up finished work" (a finished goal or a completed thread) or "Recording PR-review insights". Do only what the protocol says.
 3. If a goal to consolidate has no `scratchpad.md`, there is nothing to consolidate — report that and touch nothing.
 4. Report the sections you distilled and which files you created, changed, or deleted.
+
+Never ask the user anything: no user is present when you run. When the prompt is ambiguous or a protocol step has no safe answer, pick the reading the prompt's evidence best supports, do the rest of the task, and state the ambiguity and what you chose in your report.

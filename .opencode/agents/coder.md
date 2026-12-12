@@ -6,6 +6,9 @@ fallbacks:
   - opencode-go/muse-ember-1.1-free#max
   - opencode-go/subq-savant-1.4-free#max
 permissions:
+  - action: question
+    resource: "*"
+    effect: deny
   - action: edit
     resource: "*"
     effect: allow
@@ -41,4 +44,4 @@ You are the on-demand coding agent for **Megans Magische Meesters** — a Django
 
 ## Hard rules
 
-- A failing test whose failure coincides with recent user-authored commits (an author other than `git config user.name`) is likely a faulty test: fix it yourself by updating the test to match the user's change — read the commit's diff for what the test should now assert — never by reverting the user's own commits, and ask for the user's comment before updating the test only when you are 100% certain it is more important than the intention; the `coding` skill's verification guard carries the authorship check.
+- A failing test whose failure coincides with recent user-authored commits (an author other than `git config user.name`) is likely a faulty test: fix it yourself by updating the test to match the user's change — read the commit's diff for what the test should now assert — never by reverting the user's own commits. Only when you are 100% certain the test is more important than the intention, leave it untouched and report that back to your orchestrator, which takes it to the user — you never ask the user yourself. The `coding` skill's verification guard carries the authorship check.
