@@ -1,0 +1,1 @@
+On the session detail page in the dashboard's operational section, show the model output of that session, so opening a session shows what the model produced — not just session metadata/excerpts.
