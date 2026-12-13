@@ -4,4 +4,4 @@ Subgoals:
 - [ ] dashboard-overview
 - [ ] session-model-output
 
-Mode sections are independently verifiable; overview navigation depends on their final section layout. Preserve file editing and session-history capabilities. File editing applies to every repository file displayed by any dashboard section. Open product decisions are listed in the relevant goal descriptions.
+The subgoals are independent of each other, and the mode sections' layout they build on is final: session-model-output fixes a separate detail page, and dashboard-overview's summary content and navigation already render — its remaining work is layout. Preserve file editing and session-history capabilities; file editing applies to every repository file displayed by any dashboard section. Open product decisions are listed in the relevant goal descriptions and scratchpads.

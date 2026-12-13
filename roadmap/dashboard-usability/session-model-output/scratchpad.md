@@ -1,0 +1,28 @@
+# session-model-output scratchpad
+
+## 2026-12-13 — planning (dashboard-usability root)
+
+State (verified against the live OpenCode DB read-only, and the sibling `magical-masters/` checkout where the code lives):
+- The detail page already has the full rendering design: `MMM/jinja2/MMM/dashboard_session.jinja2` renders per-message text plus parts (`.dashboardPartText`, `.reasoning`/`.tool` CSS in `var/www/static/dashboard.css`), and `MMM/dashboard_data.py` `_history_message()`/`_assistant_parts()` already shape embedded parts into text, tool (input + output) and reasoning entries, bounded by `MESSAGE_TEXT_CHARS=4000`.
+- But live data diverged from that design: in `~/.local/share/opencode/opencode.db`, **all 935 assistant messages have empty embedded `content`** in `session_message.data`; the model output lives in the separate `session_part` table (2133 rows: `message_id`, `session_id`, `ordinal`, `type`, JSON `data` — text `{type,text}`, tool `{type,name,state{status,input,content|error}}`, reasoning `{type,text,native}`). So today a real session's detail page shows assistant headers with no output text/tool/reasoning at all. 11 assistant messages have no parts (render header-only, fine).
+- Existing tests pass only because the fixture `_fake_opencode_db` in `MMM/tests.py` (~18421) embeds parts inside `session_message.data` — a shape the live DB no longer produces. The journey assertions (~20373–20432) already assert reasoning text, tool input/output and reply text in order; they need the same strings arriving via separately stored parts.
+- `sessionHistory` (`MMM/dashboard_views.py:439`) + `session_history()` (`MMM/dashboard_data.py:1295`) already enforce read-only, working-repo-scoped lookup (404 for unknown/other-repo). `_session_db()` is the one read-only connection helper every session read goes through (lessons).
+
+Implementation notes for the build agent:
+- Read parts from `session_part` ordered by `ordinal` within each message (the part payloads match the embedded part dicts `_assistant_parts` already consumes: tool `name`/`state.input`/`state.content`, text/reasoning `text`). Conversion to the page's part shape should reuse that existing shaping, including the 4000-char bound — the goal is sourcing the output the page was designed to show, not an unbounded dump (tool parts contain whole file reads).
+- Keep embedded `content` as a fallback for messages that carry it (older/other DBs, other sessions in the same DB): the description requires both shapes to render. A database with no `session_part` table (the current test fixture shape) must not error the page — treat as no separately recorded parts.
+- Reasoning parts: 79 of 534 live reasoning parts have empty `text` (encrypted-only, `native.reasoningEncryptedContent`); the template already skips empty part text, so they render nothing — correct, nothing readable was recorded.
+- Tool parts whose state carries `error` instead of `content` exist (35 of the first 2000 sampled); `_tool_text` shows input only for those today. Surfacing the recorded error text alongside input is consistent with "output they recorded" — build agent's call, keep it inside the same bound.
+- Fixture: extend `_fake_opencode_db` with a `session_part` table mirroring the live columns and move the probe assistant output there (message `content` empty), keeping the existing journey assertions as the end-to-end proof. Extend the existing journey test/walkers; do not add a new test class (lessons, improving-page).
+
+Next: build implementation steps 1–4; no dependency on dashboard-overview.
+
+## 2026-12-13 — build (session-model-output branch, both repos)
+
+State:
+- `magical-masters` (`MMM/dashboard_data.py`): `session_history()` selects message ids, reads `session_part` (when the table exists, via `_has_session_part_table`) ordered by `message_id, ordinal`, and passes per-message parts to `_history_message()`; embedded `content` is the fallback per message. `_assistant_parts()` now takes the part list (same shaping, 4000-char bound). `_tool_text()` appends the recorded tool error message (`state.error.message`, or a plain string error) after input/output, inside the same bound — decided yes: error tools recorded no `content`, so without it the page showed only the input.
+- Same embedded-only bug in the other two session readers, exposed by moving the fixture: `_summary_excerpts()` gained a `session_part` text piece (embedded piece guarded by `NOT EXISTS` a recorded part for that message) and `_sessions_stating_questions()` reads the last message's recorded part texts before falling back to embedded. Both tolerate a missing `session_part` table. Existing journey assertions for listing summary and parked-question linking hold unchanged.
+- Fixture (`_fake_opencode_db`): added live-shaped `session_part` table; probe session (`ses_dashboardprobe`) assistant messages now have `content: []` with reasoning/tool/text/parked parts in `session_part`, plus a new error tool part (ordinal 2) whose error text joins the journey's not-on-listing-page list and the in-order detail positions. Other sessions (`ses_goalprobe`, `ses_oldprobe`) keep embedded content, exercising the fallback (old-session detail assertion already covers it).
+- Verification: `manage.py check` clean; targeted journey test passes; full suite 263 tests OK (31 skipped, node-less host). Live read-only sanity: recent real sessions render text/tool/reasoning parts, max part length 4001 (4000 + ellipsis), summary excerpts include assistant lines, parked-question last-message text resolves from recorded parts.
+
+Next: orchestrator reviews decisions (tool-error surfacing; summary/parked readers), opens PRs, syncs PR environment, browser-checks detail page.

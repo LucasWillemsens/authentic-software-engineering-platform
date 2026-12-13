@@ -10,3 +10,5 @@ planning: WIP goals and current priorities; for operational: recent sessions, as
 Acceptance criteria:
 - [ ] Opening the dashboard shows planning, operational, and improving summaries as the main content filling the available screen.
 - [ ] Each summary communicates meaningful information about its mode at a glance and opens that mode.
+- [ ] On a mobile-width screen the summaries sit side by side horizontally with one in view at a time, and swiping left or right changes which summary is in view without opening that mode; tapping a summary still opens its mode.
+- [ ] The three summaries are all the same height, at least the full viewport height; content taller than that common height is cut off at it rather than stretching the overview past it, and the mode page still shows everything.
