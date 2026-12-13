@@ -2,10 +2,6 @@
 
 It should be easy to report a bug / post a user note on any page. This is then picked up by the agent loop with context of the page to create a pr comment if it is on a test branch or a potential goal in the relevant place. When a user creates this, there should always be created an addition in the new ideas file with a compact reference to files / URLs with the agent created comment or goal: This should be an admin level setting
 
-## Back button position
-
-Back button should always be on the bottom of the page, potentially out of screen. It should be at the bottom even when vertical scrolling is available. At the moment, it ends up in the middle of the page when you scroll down sometimes
-
 ## Ideas
 
 Add a link in the user menu, which opens a modal where user can report a bug or create / edit an idea, same as on the improving page. Just like a bug report should, the idea stores the url and state snapshot of the gamestate when the idea / bug is written for context. This snapshot should include a copy of the source html of the page on time of creating the idea / bug. Open ideas on that page are also shown in the modal so they can be edited easily. All user ideas are shown in the improving page and can be edited there as well. Ideas of other users are not shown in the modal to other users. Admin sees all ideas on the improving page
