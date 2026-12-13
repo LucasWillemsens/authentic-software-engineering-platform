@@ -9,6 +9,5 @@ top level, which its root-node drag reorders.
 - [ ] configurable-game-rules
 - [ ] pre-battle-deck-flow
 - [ ] multiplayer-account
-- [ ] tests-and-reliability
 - [ ] later-actions
 - [ ] low-prio
