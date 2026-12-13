@@ -7,7 +7,6 @@ Subgoals:
 - [ ] agent-session-history
 - [ ] memory-and-candidate-priorities
 - [ ] improving-agents-contexts
-- [ ] dashboard-file-editing
 - [ ] candidate-priorities-section
 - [x] improving-page
 
