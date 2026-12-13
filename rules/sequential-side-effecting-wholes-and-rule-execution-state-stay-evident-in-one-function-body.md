@@ -1,5 +1,5 @@
 ## Strictness
-1
+2
 
 ## Scope
 task specific: coding

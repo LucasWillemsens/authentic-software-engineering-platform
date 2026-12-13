@@ -1,5 +1,5 @@
 ## Strictness
-2
+5
 
 ## Scope
 repo wide

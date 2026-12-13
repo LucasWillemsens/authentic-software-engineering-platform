@@ -15,3 +15,9 @@
 - 2026-12-06 — user-authored-commits-win-agent-fixes-the-faulty-test v3 — user direction reversed the resolution: a coinciding failing test is likely faulty, the agent fixes it itself by updating the test, and only a 100%-certain case that the test outranks the intention asks for the user's comment first
 - 2026-12-06 — user-authored-commits-win-agent-fixes-the-faulty-test v4 — renamed from the 183-char original title that exceeded the Windows MAX_PATH limit and would not open in VS Code; rule content unchanged
 - 2026-12-12 — user-authored-commits-win-agent-fixes-the-faulty-test v5 — the 100%-certain case is reported upward and the orchestrator asks the user; a delegated agent never asks the user itself, which does not work on the hosted environment
+- 2026-12-13 — user-centric-requirements-and-planning v4 — strictness 2 to 6 after reordering the rules on the improving page
+- 2026-12-13 — way-of-working-optimizes-for-quickly-pursuing-and-refining-fun-features-with-minimal-bugs-not-for-volume-or-roadmap-completion v2 — strictness 2 to 5 after reordering the rules on the improving page
+- 2026-12-13 — agents-evolve-cleverly-into-small-effective-files-using-skills-and-local-context-to-optimize-quality-time-and-token-usage v4 — strictness 1 to 4 after reordering the rules on the improving page
+- 2026-12-13 — everything-in-view-works-or-is-clearly-blocked-greyed-out-unresponsive-with-disabled-pointer-and-title-explanation v3 — strictness 1 to 3 after reordering the rules on the improving page
+- 2026-12-13 — sequential-side-effecting-wholes-and-rule-execution-state-stay-evident-in-one-function-body v3 — strictness 1 to 2 after reordering the rules on the improving page
+- 2026-12-13 — user-authored-commits-win-agent-fixes-the-faulty-test v6 — strictness 2 to 1 after reordering the rules on the improving page
