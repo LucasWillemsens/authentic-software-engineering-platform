@@ -17,3 +17,17 @@ Risks / patterns to reuse:
 - CSS geometry (equal heights, swipe) is not covered by the HTMLParser/DOM-stub tests; verify in a real browser at mobile and desktop widths on the PR environment (lessons: node-less hosts skip the JS DOM tests). Extend the existing journey test rather than adding a class if structure changes.
 
 Next: orchestrator resolves the two open questions above, then build steps 3–4 in `var/www/static/dashboard.css` (plus `dashboard.js`/`dashboard.jinja2` only if the swipe/click or height mechanism needs them).
+
+## 2026-12-13 — build steps 3–4 (session-model-output branch, critic-approved)
+
+State:
+- Orchestrator/critic resolved both open questions: rendered summaries satisfy step 1 (build only steps 3–4; no priorities/rules blocks, session cap unchanged); common height = max(viewport-available height, shortest summary's natural height) with overflow cut off inside the card; mobile = side-by-side snap carousel, one summary in view, swipe must not open the mode.
+- Implementing in `magical-masters`: `dashboard.css` (fixed 3-column grid above the mobile breakpoint, `overflow:hidden` + `box-sizing` on cards, `100dvh` min-height fallback line, ≤48rem flex/`scroll-snap` carousel with hidden scrollbar) and `dashboard.js` (`syncOverviewModeHeight` measuring natural heights under temporary `align-items:flex-start`, re-run on resize/orientationchange/fonts-ready and whenever the overview section is shown; touch swipe tracking that suppresses the card click briefly after a horizontal-dominant swipe). Markup/template unchanged, so all walker hooks stay.
+- Extending the existing mindmap DOM-stub driver in `MMM/tests.py` (no new test class) with vertical-vs-horizontal swipe and equal-height assertions; CSS geometry still needs a real-browser check on the PR environment (this host has no `node`, so the stub harness skips here).
+
+Next: verify (`manage.py check`/tests), commit follow-up on `session-model-output` in both repos, push; orchestrator syncs the PR environment and checks mobile/desktop geometry and swipe in a browser.
+
+Outcome:
+- Built steps 3–4 only, on `session-model-output` in both repos (follow-up commit; no new branch, no PR — orchestrator opens the one root-goal PR). Template/markup unchanged.
+- Verified in `magical-masters`: `manage.py check` clean; full suite 263 tests OK, 31 skipped (node absent on this host — the DOM-stub driver additions extending the existing journey test did not execute here). No JS runtime available locally, so the new `dashboard.js` was reviewed against the stub's fake-DOM surface by hand (guarded `window.innerHeight`/`getComputedStyle`/`document.fonts` fallbacks).
+- Remaining check (orchestrator, PR environment, real browser): desktop — three summaries equal height ≥ viewport-available, taller content cut inside the card, worst case when the shortest summary exceeds the viewport; mobile width — one summary in view, horizontal swipe snaps to the next without opening a mode (including a swipe starting on an inner goal button/session link), tap still opens, inner controls unchanged; resize/orientation recomputes the common height.
