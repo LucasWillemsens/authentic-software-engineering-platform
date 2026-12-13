@@ -1,9 +1,9 @@
 The roadmap's areas in the order the plan works them — the mindmap's
 top level, which its root-node drag reorders.
 
+- [ ] dashboard-usability
 - [ ] mobile-board-experience
 - [ ] agent-loops
-- [ ] dashboard-usability
 - [ ] prototype-target
 - [ ] client-side-asset-generation
 - [ ] configurable-game-rules
