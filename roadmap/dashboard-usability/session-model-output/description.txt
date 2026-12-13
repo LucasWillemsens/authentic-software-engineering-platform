@@ -1,1 +1,13 @@
 On the session detail page in the dashboard's operational section, show the model output of that session, so opening a session shows what the model produced — not just session metadata/excerpts.
+
+Implementation:
+1. The session detail page (`MMM/jinja2/MMM/dashboard_session.jinja2`, served by the session-history view in `MMM/dashboard_views.py` from `MMM/dashboard_data.py`) shows each recorded message in order with the output the model recorded for it: assistant text, tool calls with the output they recorded, and reasoning where reasoning text was recorded.
+2. Assistant output is read from where OpenCode records it for real sessions today — separately from the message rows — while messages whose output is embedded in the message itself keep rendering as they do now. A session or database without separately recorded parts still renders its detail page (metadata, messages with recorded text, and the existing empty state), never an error for that reason alone.
+3. Keep the page read-only and scoped to the working repository's sessions as today: unknown or other-repository session ids still are not found, and the page carries no edit forms.
+4. The end-to-end session-history check records its fixture the way the live OpenCode database does (assistant parts stored separately from message rows, message content empty) and asserts the recorded model output appears on the page.
+
+Acceptance criteria:
+- [ ] Opening a session from the operational section shows the assistant text the model produced for that session, in message order — including when the message rows themselves carry no embedded content.
+- [ ] Tool calls the model made show with the output they recorded, and recorded reasoning text shows, in the order they occurred within their message.
+- [ ] User, system, synthetic, and idle messages render as they do today, and a session with no recorded messages shows the existing "no recorded messages" state.
+- [ ] Unknown and other-repository session ids still return not-found, and the detail page offers no editing.
