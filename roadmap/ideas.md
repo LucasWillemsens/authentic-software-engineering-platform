@@ -1,1 +1,2 @@
 ## redeploy fix -> Don't display its gates run in the background; scripts/production.py status reports the outcome. Instead update website to show and use script to fetch mmm and scaffolding version and display live version on orchestration dashboard to monitor deployment
+## operational section commits authored outside the agent identity (user direction arrived directly) should not work the way it does now. It clutters te screen. Maybe just show the recent 5 changes and link to a detail page for the entire list
