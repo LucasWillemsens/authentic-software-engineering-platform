@@ -3,7 +3,6 @@ Make the dashboard a clear overview of its planning, operational, and improving 
 Subgoals:
 - [ ] dashboard-overview
 - [ ] roadmap-done-mindmap
-- [ ] plan-mindmap-selection
 - [ ] agent-session-history
 - [ ] memory-and-candidate-priorities
 - [ ] improving-agents-contexts
