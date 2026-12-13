@@ -1,4 +1,3 @@
-priority: current
 ## Strictness
 6
 
