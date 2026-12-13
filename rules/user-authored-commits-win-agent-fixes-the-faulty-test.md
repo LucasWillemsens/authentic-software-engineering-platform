@@ -1,3 +1,4 @@
+priority: current
 ## Strictness
 2
 
