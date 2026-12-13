@@ -21,3 +21,5 @@
 - 2026-12-13 — everything-in-view-works-or-is-clearly-blocked-greyed-out-unresponsive-with-disabled-pointer-and-title-explanation v3 — strictness 1 to 3 after reordering the rules on the improving page
 - 2026-12-13 — sequential-side-effecting-wholes-and-rule-execution-state-stay-evident-in-one-function-body v3 — strictness 1 to 2 after reordering the rules on the improving page
 - 2026-12-13 — user-authored-commits-win-agent-fixes-the-faulty-test v6 — strictness 2 to 1 after reordering the rules on the improving page
+- 2026-12-13 — sequential-side-effecting-wholes-and-rule-execution-state-stay-evident-in-one-function-body v4 — strictness 2 to 3 after reordering the rules on the improving page
+- 2026-12-13 — everything-in-view-works-or-is-clearly-blocked-greyed-out-unresponsive-with-disabled-pointer-and-title-explanation v4 — strictness 3 to 2 after reordering the rules on the improving page
