@@ -1,0 +1,1 @@
+While a card is being dragged it is not zoomed: any hover zoom already showing dismisses, and zoom does not re-trigger until the drag ends. Hover zoom when not dragging is unchanged.

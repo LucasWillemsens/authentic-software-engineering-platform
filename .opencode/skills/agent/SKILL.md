@@ -34,7 +34,7 @@ Then read every rule whose scope covers the work — the `rules-management` skil
 - `description` — one or two sentences stating what the agent does and when to use it. It is the selection interface: OpenCode, the devops orchestrator, and the user pick agents by description alone.
 - `mode` — `primary` for user-facing entry agents, `subagent` for delegated workers, `all` when the agent must work both ways.
 - `model` and `request.body.temperature` — copy the existing agent whose work the new agent's work most resembles, unless the user specifies otherwise.
-- `fallbacks` — a repo convention, not an OpenCode field, which OpenCode ignores: an ordered list of free `opencode-go/*-free` models, always on their `#max` variant so the weaker free models reason as much as they can, for use when `model`'s provider hits its usage limit. Agents never check usage limits themselves. Copy the list from an existing agent.
+- `fallbacks` — a repo convention, not an OpenCode field: an ordered list of free `opencode-go/*-free` models, always on their `#max` variant so the weaker free models reason as much as they can. `.opencode/plugins/model-fallback.ts` reads the list of the running agent and switches the session to its first entry when the provider refuses a request for lack of credit, then to the next entry when that one is refused too. Agents never check usage limits themselves. Copy the list from an existing agent.
 - `permissions` — grant every tool the body instructs the agent to use, deny the tools it must never use, and grant nothing the instructions never mention.
 
 ## Body
