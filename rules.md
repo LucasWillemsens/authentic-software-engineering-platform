@@ -23,3 +23,6 @@
 - 2026-12-13 — user-authored-commits-win-agent-fixes-the-faulty-test v6 — strictness 2 to 1 after reordering the rules on the improving page
 - 2026-12-13 — sequential-side-effecting-wholes-and-rule-execution-state-stay-evident-in-one-function-body v4 — strictness 2 to 3 after reordering the rules on the improving page
 - 2026-12-13 — everything-in-view-works-or-is-clearly-blocked-greyed-out-unresponsive-with-disabled-pointer-and-title-explanation v4 — strictness 3 to 2 after reordering the rules on the improving page
+- 2026-12-13 — agents-evolve-cleverly-into-small-effective-files-using-skills-and-local-context-to-optimize-quality-time-and-token-usage v5 — strictness 4 to 6 after reordering the rules on the improving page
+- 2026-12-13 — user-centric-requirements-and-planning v5 — strictness 6 to 5 after reordering the rules on the improving page
+- 2026-12-13 — way-of-working-optimizes-for-quickly-pursuing-and-refining-fun-features-with-minimal-bugs-not-for-volume-or-roadmap-completion v3 — strictness 5 to 4 after reordering the rules on the improving page

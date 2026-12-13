@@ -1,5 +1,5 @@
 ## Strictness
-4
+6
 
 ## Scope
 path specific: .opencode/agents/*
