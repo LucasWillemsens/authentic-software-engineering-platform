@@ -72,6 +72,5 @@ Known issues to fix along the way
 Subgoals (independent deliverables; build one at a time):
 - [ ] integrations
 - [ ] continuous-loop
-- [ ] per-pr-test-environment — first; deployment and capacity requirements are in its description.
 
 Calendar free/busy scopes remain deferred; do not block other subgoals on them.
