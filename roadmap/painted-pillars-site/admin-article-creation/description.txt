@@ -1,0 +1,39 @@
+On the Painted Pillars website, a page visible only to a logged-in admin lets the admin easily create a new article that appears on the site alongside the existing articles. Non-admins cannot create articles there.
+
+Objective/end-to-end test: signed in as the admin, open the creation page from the band site, submit a title and body, and land on the new article's page; the article also appears as the first card on the band home page, while anonymous and non-admin visitors can neither see nor submit the form and no article is created for them.
+
+Verified current state (in the sibling `../magical-masters` checkout, where the band site code lives):
+- There is no article/post model. The existing articles are the hard-coded `NEWS_ITEMS` in `MMM/band_views.py`, served at domain-root URLs registered in `mysite/urls.py`; home and article pages are `MMM/jinja2/MMM/band/home.jinja2` and `post.jinja2` extending `MMM/jinja2/MMM/band/base.jinja2`, styled by `var/www/static/band.css`.
+- "Admin" is not Django staff/superuser (there is no Django admin site installed). It is the one account with a verified email equal to `settings.ADMIN_EMAIL` (`MMM_ADMIN_EMAIL`, default `paintedpillars@gmail.com`), checked by `is_admin_account` in `MMM/account_access.py` and exposed to band templates as `isAdminAccount`. Anonymous visitors are redirected to the allauth Google login (`/accounts/login/`, with `next`); authenticated non-admins get 403. Sign-in is Google-only via allauth.
+
+Implementation (all paths in `../magical-masters`):
+1. Add storage for admin-created articles in `MMM/models.py` with a new migration: title, a unique URL slug, optional category, body text, and creation date. Keep the archived `NEWS_ITEMS` and their historical URLs untouched; admin-created articles are stored alongside them, not by migrating the archive into the database (see Open decisions).
+2. Add two domain-root routes in `mysite/urls.py` served from `MMM/band_views.py`: the creation page and the new article's own page under a new `/articles/` namespace (creation path registered so it is not mistaken for an article slug). A submitted title gets an automatic URL slug; a repeated title yields a distinct working slug instead of an error or overwrite.
+3. Creation page (`MMM/jinja2/MMM/band/new_article.jinja2`, extending the band base template, reusing the contact-form styling classes in `var/www/static/band.css`): labelled fields Title (required), Category (optional), and Article text (required), with a submit button. Body paragraphs are separated by a blank line; text is shown as plain text, never as HTML. An invalid submission (missing title or body) re-renders the form with an error and the entered text preserved, and creates nothing. A successful submission publishes immediately and redirects to the new article's page.
+4. Guard both viewing and submitting the creation page with the existing `is_admin_account` check: anonymous visitors are redirected to the login with the creation page as `next`, and any other authenticated account — including an unverified copy of the admin email — is denied with 403 and creates nothing.
+5. Show a "New article" entry in the band navigation (`MMM/jinja2/MMM/band/base.jinja2`) only when `isAdminAccount`; it appears on no page for anonymous or non-admin visitors.
+6. Render admin-created articles with the existing band presentation: on the home page the new article is the first news card, linked to its own page, with its creation date (in the archived `Month D, YYYY` style), its category when given, and an excerpt derived from the first body paragraph (truncated with an ellipsis when long); on its own page the title, date, category, and body paragraphs appear in the band layout with the shared navigation and back link, and no photo.
+7. Extend the band/admin tests in `MMM/tests.py` (reusing the `_verified_account` helper and the `BandSiteTests`/`AdminAccessTests` patterns) with one end-to-end test of the flow above; the existing archived-article assertions keep passing unchanged.
+
+Out of scope: editing, deleting, drafting or previewing articles; photo uploads for new articles (existing articles keep their photos); links/bold/markdown formatting inside the body text.
+
+Delivery verification before pushing to `main` and deploying (user instruction for this goal: push to `main`, no PR branch):
+- In `../magical-masters` on `main`: `python3 manage.py makemigrations --check`, `python3 manage.py migrate` on a fresh database, `python3 manage.py check`, and the full `python3 manage.py test` (production re-runs all gates anyway; catch failures locally first).
+- Manually in a local browser: as the admin, create an article and confirm the home card and article page; as anonymous and as a non-admin account, confirm the creation page and entry link are unavailable. Do not create a test article on production.
+- Push `magical-masters` `main`, then deploy from the MMM root through the wrapper `magical-masters/deploy/vps/bin/production deploy` (never a bare `scripts/production.py`, per `scripts/production.md`); first confirm with `production status` that the recorded deploy source is `magical-masters` and pass `--source magical-masters` if it shows `megans`, otherwise this push would not be what production serves. The deploy gates (migrate, check, test, collectstatic) abort and leave the running server untouched on failure.
+- Post-deploy smoke check on https://www.paintedpillars.com/: home serves 200 with the archived news intact, the creation page redirects anonymous visitors to the login, and the admin (real Google sign-in) confirms the form loads.
+
+Acceptance criteria:
+- [ ] A band navigation entry for creating an article is visible only to the verified admin account; anonymous and non-admin visitors never see it.
+- [ ] Anonymous visitors opening the creation page are sent to the login; a non-admin or unverified-admin-email account opening it (GET) or submitting it (POST) is denied, and no article is created.
+- [ ] The admin can submit a title, an optional category, and body text, and is redirected to the new article's page showing that title, the creation date, the category when given, and each blank-line-separated paragraph as plain text (typed HTML such as `<b>` appears literally, not rendered).
+- [ ] Submitting with a missing title or missing body re-renders the form with an error, keeps the entered text, and creates no article.
+- [ ] The new article appears as the first card on the band home page, linked to its own page, with an excerpt derived from its first paragraph; its slug is derived from the title, and submitting the same title again produces a second article at a different working URL.
+- [ ] All archived articles keep their existing URLs, content, photos, and home links unchanged, and the band pages (`/`, `/music/`, `/about/`, `/contact/`) keep serving as before.
+
+Open decisions for the orchestrator (proposed defaults are built into the plan above):
+- Keep archived articles hard-coded and store only admin-created articles in the database (proposed), rather than migrating the whole archive into a model.
+- New articles live under `/articles/<slug>/` with automatic slugs (proposed), rather than mimicking the archived `/<category>/<slug>/` paths.
+- The form has only Title, optional Category, and plain-text body (proposed); no editable slug, date, excerpt, or photo, and no HTML/links formatting.
+- Publishing is immediate with no edit/delete afterwards (proposed); fixing a mistake would need a follow-up goal.
+- Anonymous visitors are redirected to login rather than shown a denied page (proposed, matching the existing game admin pages).
