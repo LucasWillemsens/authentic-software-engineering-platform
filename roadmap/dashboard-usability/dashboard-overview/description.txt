@@ -4,6 +4,8 @@ Implementation:
 1. Present three mode summaries as the overview's primary full-screen content in `MMM/jinja2/MMM/dashboard.jinja2` and `var/www/static/dashboard.css`.
 planning: WIP goals and current priorities; for operational: recent sessions, as much as fit, going back 24h (and steering state if relevant); for improving: rules/candidates status and recent lessons.
 2. Link each summary to the corresponding mode section; keep mode details in their dedicated sections.
+3. On mobile, the modes should be horizontally aligned so the user can swipe left or right to glance the other modes overview.
+4. The heigth of all modes should be cut-off at the height of the shortest overview so they are all the same length. This length should be the entire viewport at minimum
 
 Acceptance criteria:
 - [ ] Opening the dashboard shows planning, operational, and improving summaries as the main content filling the available screen.
