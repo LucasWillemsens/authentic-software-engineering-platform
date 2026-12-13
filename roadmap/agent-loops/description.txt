@@ -72,7 +72,6 @@ Known issues to fix along the way
 Subgoals (independent deliverables; build one at a time):
 - [ ] integrations
 - [ ] continuous-loop
-- [ ] dashboard
 - [ ] decisions-and-critic
 - [ ] per-pr-test-environment — first; deployment and capacity requirements are in its description.
 
