@@ -52,6 +52,7 @@
 - On a host without a `node` binary, 31 tests skip and the dashboard JavaScript stays unexecuted; drag, the enable-on-select switching and the critic label switch need a browser check on the PR environment.
 - When a goal's text contradicts the code (a "fix" of behavior that does not exist, or working direct actions to be replaced by agent prompts), the descriptions are written to keep the user-visible outcomes and the contradiction goes to the user before building.
 
+The following notes are very bad and should be investigated and improved so that no other agent will ever produce such bad "lessons" ever again. Tests should not be encouraged at all, and only end-to-end tests are valid in the entire codebase:
 ## 2026-12-13 — session-model-output
 
 - Live OpenCode stores assistant output separately from the message rows: `session_message.data` content is empty and the `session_part` table (ordered by `ordinal` within each message) carries text/tool/reasoning JSON in the same shape embedded parts used — read parts from there and reuse the existing part shaping.
