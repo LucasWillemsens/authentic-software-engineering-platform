@@ -1,13 +1,10 @@
 ---
 description: Coordinates roadmap implementation for Megans Magische Meesters by directing subagents to plan a named goal, work out implementation, and verify results, then reviewing decisions and delivering the PR. Use when the user asks to implement a roadmap goal, make a direct code change, or explicitly run the CI pipeline.
 mode: primary
-model: anthropic/claude-opus-5#none
+model: anthropic/claude-sonnet-5-6#low
 fallbacks:
-  - opencode-go/muse-ember-1.1-free#max
-  - opencode-go/subq-savant-1.4-free#max
-request:
-  body:
-    temperature: 0.1
+  - opencode/muse-ember-1.1-free#max
+  - opencode/deepseek-v4.1-flash-free#max
 permissions:
   - action: edit
     resource: "*"

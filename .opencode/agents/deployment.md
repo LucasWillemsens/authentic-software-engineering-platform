@@ -1,13 +1,10 @@
 ---
 description: Operates the paintedpillars.com deployments for Megans Magische Meesters on the VPS it runs on — runs the production manager for www.paintedpillars.com and the per-PR environment manager (mm-pr-<n> for magical-masters PRs), verifies each result against the deployment skill's smoke-test checklist, and reports; also diagnoses and restarts the VPS host's systemd --user services (Caddy proxy, cloudflared tunnel) via the server-boot skill. Use when the user asks to deploy production, check or stop the live site, sync, rebuild, or stop PR environments, or when public PR/production URLs return Cloudflare 530 or 502 or the VPS was rebooted.
 mode: all
-model: anthropic/claude-opus-5#none
+model: anthropic/claude-sonnet-5-6#low
 fallbacks:
-  - opencode-go/muse-ember-1.1-free#max
-  - opencode-go/subq-savant-1.4-free#max
-request:
-  body:
-    temperature: 0.1
+  - opencode/muse-ember-1.1-free#max
+  - opencode/deepseek-v4.1-flash-free#max
 permissions:
   - action: question
     resource: "*"

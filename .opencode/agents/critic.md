@@ -3,8 +3,8 @@ description: Independently challenges one material decision proposal for Megans 
 mode: subagent
 model: opencode-go/grok-4.7#medium
 fallbacks:
-  - opencode-go/muse-ember-1.1-free#max
-  - opencode-go/subq-savant-1.4-free#max
+  - opencode/muse-ember-1.1-free#max
+  - opencode/deepseek-v4.1-flash-free#max
 request:
   body:
     temperature: 0.1
