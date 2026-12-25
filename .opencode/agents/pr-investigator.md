@@ -1,10 +1,10 @@
 ---
 description: Investigates the current pull request by delegating each review comment to a single-comment analyst, then delegating the recording of the findings to the memory agent and verifying the result. Use when a PR's review comments should be analyzed and distilled.
 mode: primary
-model: anthropic/claude-opus-5#none
+model: anthropic/claude-sonnet-5-6#low
 fallbacks:
-  - opencode-go/muse-ember-1.1-free#max
-  - opencode-go/subq-savant-1.4-free#max
+  - opencode/muse-ember-1.1-free#max
+  - opencode/deepseek-v4.1-flash-free#max
 permissions:
   - action: edit
     resource: "*"

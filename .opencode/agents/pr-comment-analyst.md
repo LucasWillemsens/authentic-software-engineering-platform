@@ -1,10 +1,10 @@
 ---
 description: Analyzes one code review comment on a pull request without changing code
 mode: all
-model: anthropic/claude-opus-5#none
+model: anthropic/claude-sonnet-5-6#low
 fallbacks:
-  - opencode-go/muse-ember-1.1-free#max
-  - opencode-go/subq-savant-1.4-free#max
+  - opencode/muse-ember-1.1-free#max
+  - opencode/deepseek-v4.1-flash-free#max
 permissions:
   - action: question
     resource: "*"
