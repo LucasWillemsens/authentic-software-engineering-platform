@@ -3,7 +3,7 @@ import { join } from "node:path"
 import { Plugin } from "@opencode/plugin"
 
 // Used when the agent file declares no `fallbacks` (built-in agents such as build, general, title).
-const DEFAULT_FALLBACKS = ["opencode-go/muse-ember-1.1-free#max", "opencode-go/subq-savant-1.4-free#max"]
+const DEFAULT_FALLBACKS = ["opencode/muse-ember-1.1-free#max", "opencode/deepseek-v4.1-flash-free#max"]
 // Failures the provider will not recover from by retrying the same model.
 const UNFUNDED = /credit balance|insufficient credit|insufficient_quota|billing/i
 

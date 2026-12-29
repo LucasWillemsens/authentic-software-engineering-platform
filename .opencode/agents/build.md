@@ -1,10 +1,10 @@
 ---
 description: Implements a roadmap goal that the planner agent has already detailed. Reads the goal's description.txt, explores the relevant code, writes the implementation, and verifies it. Use AFTER the planner agent, when a goal is ready to be built; direct code changes with no plan belong to the coder agent.
 mode: all
-model: anthropic/claude-opus-5-5#medium
+model: anthropic/claude-opus-5-6#medium
 fallbacks:
-  - opencode-go/muse-ember-1.1-free#max
-  - opencode-go/subq-savant-1.4-free#max
+  - opencode/muse-ember-1.1-free#max
+  - opencode/deepseek-v4.1-flash-free#max
 permissions:
   - action: question
     resource: "*"

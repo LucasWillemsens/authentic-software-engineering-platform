@@ -1,13 +1,10 @@
 ---
 description: Judges the deterministic day report of the working repository's OpenCode sessions — printed by scripts/session_report.py — for the agent loop getting more efficient — failed outcomes, repeated agent mistakes, and agent work a deterministic script should take over. Delegates agent improvements to the agent-engineer agent and records durable findings through the memory agent. An OpenCode automation triggers it once a day with the day report; use whenever the day report needs judging, directly or delegated.
 mode: all
-model: anthropic/claude-opus-5#none
+model: anthropic/claude-sonnet-5-6#low
 fallbacks:
-  - opencode-go/muse-ember-1.1-free#max
-  - opencode-go/subq-savant-1.4-free#max
-request:
-  body:
-    temperature: 0.1
+  - opencode/muse-ember-1.1-free#max
+  - opencode/deepseek-v4.1-flash-free#max
 permissions:
   - action: question
     resource: "*"
