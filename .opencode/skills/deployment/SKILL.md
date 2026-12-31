@@ -52,8 +52,8 @@ section of `scripts/production.md` describes. Rollback, on the user's
 request: `stop`, restore that database backup (only when the user wants the
 state written meanwhile discarded), then
 `../magical-masters/deploy/vps/bin/production deploy --source megans --force`. `deploy`
-refuses when the working repository is not on `main` — report it; never
-switch that checkout's branch yourself.
+works whatever branch the working repository is on; never switch that
+checkout's branch yourself.
 
 ## Commands
 
